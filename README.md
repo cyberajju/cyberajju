@@ -1,225 +1,82 @@
-<!-- GLITCH HACKER HEADER -->
-<div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Share+Tech+Mono&weight=900&size=70&duration=2000&pause=500&color=00FF00&center=true&vCenter=true&multiline=true&repeat=true&width=700&height=100&lines=CYBERTECHAJJU" alt="Name" />
-</div>
-
-<div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=22&duration=3000&pause=1000&color=00FF00&center=true&vCenter=true&width=600&lines=%24+whoami;Penetration+Tester+%7C+Bug+Hunter+%7C+CTF+Player;%24+./exploit.sh;Access+Granted+%E2%9C%93" alt="Typing SVG" />
-</div>
-
-
-<!-- PROFILE STATS BADGES -->
-<p align="center"> 
-  <img src="https://komarev.com/ghpvc/?username=cybertechajju&label=Profile%20Views&color=00ff00&style=for-the-badge" alt="Profile Views" />
-  <a href="https://www.youtube.com/@cybertechajju"><img src="https://img.shields.io/youtube/channel/subscribers/UCiKcQN5fu7Cl9zNnk84yNhA?style=for-the-badge&logo=youtube&label=Subscribe&color=FF0000" alt="YouTube Subscribers"/></a>
-  <a href="https://twitter.com/cybertechajju"><img src="https://img.shields.io/twitter/follow/cybertechajju?style=for-the-badge&logo=twitter&color=1DA1F2" alt="Twitter" /></a>
-  <a href="https://github.com/cybertechajju"><img src="https://img.shields.io/github/followers/cybertechajju?style=for-the-badge&logo=github&color=00FF00" alt="GitHub Followers" /></a>
-</p>
-
-<!-- HACKER TERMINAL STYLE -->
-<div align="center">
-  
-```bash
-┌──(cybertechajju㉿kali)-[~]
-└─$ cat about_me.txt
-
-╔══════════════════════════════════════════════════════════════════════════════╗
-║  🎯 Indian Cyber Sentinel | Bug Hunter | CTF Player | Security Researcher   ║
-║  🔐 Penetration Tester | Ethical Hacker | Red Team Enthusiast               ║
-║  💻 Building Security Tools | Breaking Insecure Systems                     ║
-║  🏆 Hall of Fame: Multiple Bug Bounty Programs                              ║
-╚══════════════════════════════════════════════════════════════════════════════╝
-```
-
-</div>
-
----
-
-<!-- ABOUT SECTION -->
-<h2 align="center">
-  <img src="https://media.giphy.com/media/iY8CRBdQXODJSCERIr/giphy.gif" width="30">
-  About Me
-  <img src="https://media.giphy.com/media/iY8CRBdQXODJSCERIr/giphy.gif" width="30">
-</h2>
-
-<table align="center">
-<tr>
-<td width="55%" valign="top">
-
-### 👨‍💻 Who Am I?
-
-```python
-class CyberTechAjju:
-    def __init__(self):
-        self.name = "Ajay Meena"
-        self.alias = "CyberTechAjju"
-        self.role = "Security Researcher"
-        self.location = "India 🇮🇳"
-        self.languages = ["Python", "Bash", "PHP", "JS"]
-        
-    def current_focus(self):
-        return [
-            "🔺 Advanced Penetration Testing",
-            "🐛 Bug Bounty Hunting",
-            "🚩 CTF Competitions",
-            "🛠️ Security Tool Development"
-        ]
-    
-    def motto(self):
-        return "Keep Learning // Keep Hacking 🦇"
-```
-
-</td>
-<td width="45%" valign="top">
-
-### 🎯 Quick Stats
-
-| 🔐 | Info |
-|---|---|
-| 💼 | Penetration Tester |
-| 🐞 | Bug Bounty Hunter |
-| 🎮 | CTF Player |
-| 📍 | India |
-| 📧 | cybertech3856@gmail.com |
-| 🎬 | [YouTube](https://youtube.com/@cybertechajju) |
-
-### 🔥 Currently Working On
-- **NightCrawler** - JS Secret Scanner
-- **ScanVortex** - Network Security Tool
-- Advanced Web App Pentesting
-
-</td>
-</tr>
-</table>
-
----
-
-<!-- SKILLS SECTION -->
-<h2 align="center">⚡ Technical Arsenal ⚡</h2>
-
-<h3 align="center">🔒 Cybersecurity Skills</h3>
-<p align="center">
-  <img src="https://img.shields.io/badge/Penetration_Testing-FF0000?style=for-the-badge&logo=kali-linux&logoColor=white" />
-  <img src="https://img.shields.io/badge/Bug_Bounty-00FF00?style=for-the-badge&logo=hackerone&logoColor=black" />
-  <img src="https://img.shields.io/badge/Web_Security-FF6F00?style=for-the-badge&logo=owasp&logoColor=white" />
-  <img src="https://img.shields.io/badge/Network_Security-0078D7?style=for-the-badge&logo=cisco&logoColor=white" />
-  <img src="https://img.shields.io/badge/Malware_Analysis-7B42BC?style=for-the-badge&logo=virustotal&logoColor=white" />
-  <img src="https://img.shields.io/badge/OSINT-00CED1?style=for-the-badge&logo=osint&logoColor=white" />
-  <img src="https://img.shields.io/badge/Reverse_Engineering-333333?style=for-the-badge&logo=ghidra&logoColor=white" />
-  <img src="https://img.shields.io/badge/CTF_Player-9B59B6?style=for-the-badge&logo=ctftime&logoColor=white" />
-</p>
-
-<h3 align="center">💻 Languages & Tools</h3>
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python,bash,php,js,go,linux,git,docker,mysql,aws,vscode,vim&perline=6" />
-</p>
-
-<h3 align="center">🛠️ Security Tools</h3>
-<p align="center">
-  <img src="https://img.shields.io/badge/Burp_Suite-FF6633?style=for-the-badge&logo=burpsuite&logoColor=white" />
-  <img src="https://img.shields.io/badge/Metasploit-2596CD?style=for-the-badge&logo=metasploit&logoColor=white" />
-  <img src="https://img.shields.io/badge/Nmap-0E83CD?style=for-the-badge&logo=nmap&logoColor=white" />
-  <img src="https://img.shields.io/badge/Wireshark-1679A7?style=for-the-badge&logo=wireshark&logoColor=white" />
-  <img src="https://img.shields.io/badge/Nuclei-00C7B7?style=for-the-badge&logo=nuclei&logoColor=white" />
-  <img src="https://img.shields.io/badge/SQLMap-CC2927?style=for-the-badge&logo=database&logoColor=white" />
-</p>
-
----
-
-<!-- FEATURED PROJECTS -->
-<h2 align="center">🚀 Featured Projects</h2>
-
-<div align="center">
-<table>
-<tr>
-<td width="50%" align="center">
-
-<a href="https://github.com/cybertechajju/NightCrawler">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=cybertechajju&repo=NightCrawler&theme=chartreuse-dark&hide_border=true&bg_color=0D1117" />
-</a>
-
-**🦇 NightCrawler**
-> Advanced JS Secret Scanner with 75+ KeyHacks validators
-
-</td>
-<td width="50%" align="center">
-
-<a href="https://github.com/cybertechajju">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=cybertechajju&layout=compact&theme=chartreuse-dark&hide_border=true&bg_color=0D1117" />
-</a>
-
-**💻 Top Languages**
-> Most used programming languages
-
-</td>
-</tr>
-</table>
-</div>
-
----
-
-<!-- GITHUB STATS -->
-<h2 align="center">📊 GitHub Stats</h2>
-
-<p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=cybertechajju&theme=matrix&no-frame=true&no-bg=true&margin-w=4&row=1&column=7" width="100%" />
-</p>
-
-<div align="center">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=cybertechajju&show_icons=true&theme=chartreuse-dark&hide_border=true&bg_color=0D1117&title_color=00FF00&icon_color=00FF00&text_color=FFFFFF"/>
-  <img width="49%" src="https://github-readme-streak-stats.herokuapp.com/?user=cybertechajju&theme=chartreuse-dark&hide_border=true&background=0D1117&ring=00FF00&fire=00FF00&currStreakLabel=00FF00"/>
-</div>
-
-<br>
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=cybertechajju&custom_title=CyberTechAjju's%20Contribution%20Graph&theme=chartreuse-dark&bg_color=0D1117&hide_border=true&line=00FF00&point=FFFFFF" width="100%"/>
-</p>
-
-<!-- SNAKE ANIMATION -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/platane/platane/output/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/platane/platane/output/github-contribution-grid-snake.svg">
-    <img alt="Snake Animation" src="https://raw.githubusercontent.com/platane/platane/output/github-contribution-grid-snake-dark.svg" width="100%">
+    <source media="(prefers-color-scheme: light) and (prefers-reduced-motion: reduce)" srcset="./assets/dawn.png">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/midnight.png">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/dawn.gif">
+    <img src="./assets/midnight.gif" width="100%" alt="CyberTechAjju and a black cat above a passing train. The tower on the right has three rows of eight windows.">
   </picture>
 </p>
 
----
-
-<!-- CONNECT SECTION -->
-<h2 align="center">🔗 Connect With Me</h2>
+I'm **Ajay Meena**, a security researcher from India. The three advisories below credit me as **@cybertechajju**. I hid a four-stage CTF in this profile. Look at the windows on the right, then tap the ticket.
 
 <p align="center">
-  <a href="https://www.youtube.com/@cybertechajju"><img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" /></a>
-  <a href="https://twitter.com/cybertechajju"><img src="https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white" /></a>
-  <a href="https://www.linkedin.com/in/ajay-meena-6b432128a/"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-  <a href="https://instagram.com/cybertechajju"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" /></a>
-  <a href="mailto:cybertech3856@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" /></a>
-  <a href="https://cybertechajju.blogspot.com/"><img src="https://img.shields.io/badge/Blog-FF5722?style=for-the-badge&logo=blogger&logoColor=white" /></a>
+  <a href="https://github.com/nextcloud/security-advisories/security/advisories/GHSA-qqgv-fqwp-mjpp"><picture><source media="(max-width: 600px)" srcset="./assets/45156-small.svg"><img src="./assets/45156.svg" width="32%" alt="Nextcloud · CVE-2026-45156 · Reporter"></picture></a>
+  <a href="https://github.com/coollabsio/coolify/security/advisories/GHSA-4fhp-xqqp-w7vv"><picture><source media="(max-width: 600px)" srcset="./assets/59734-small.svg"><img src="./assets/59734.svg" width="32%" alt="Coolify · CVE-2026-59734 · Reporter"></picture></a>
+  <a href="https://github.com/notepad-plus-plus/notepad-plus-plus/security/advisories/GHSA-h2wq-6x75-h8q2"><picture><source media="(max-width: 600px)" srcset="./assets/85279-small.svg"><img src="./assets/85279.svg" width="32%" alt="Notepad++ · CVE-2026-85279 · Reporter"></picture></a>
 </p>
 
----
+<details>
+<summary><picture><source media="(max-width: 600px)" srcset="./assets/ticket-small.png"><img width="92%" align="middle" src="./assets/ticket.png" alt="Play Last Train · Insane difficulty · four stages"></picture></summary>
 
-<!-- SUPPORT SECTION -->
-<h2 align="center">☕ Support My Work</h2>
+**LAST TRAIN · INSANE** &nbsp; The cat escaped with the flag. There’s only one route home.
+
+[Open the offline game](./last-train.html) → **Download raw file** → open it in your browser to draw the route and check your flag. The full puzzle is also below.
+
+### 01 · The rooftop
+
+Read the three rows of windows on the right tower from top to bottom. Cyan is 1 and purple is 0. Read left to right, most significant bit first. The three ASCII letters name your train. Keep the decimal values **A, B, C** in that order.
+
+Window transcript &nbsp; <code>01000010</code> · <code>01000001</code> · <code>01010100</code>
+
+### 02 · The broken sensor
+
+Place towers of heights **1–7** exactly once in each row and each column. A taller tower hides every shorter tower behind it. Each outside number counts visible towers looking inward. A dot gives no information.
+
+**Exactly one** outside number is off by one. Every printed interior height is correct. Identify the faulty sensor by its compass side and position. Count north and south from the left, west and east from the top, starting at 1. For example, E2 is the second row from the right-hand side.
+
+```text
+          N
+    · 5 2 · · · 2
+  +---------------+
+3 | · · · · · 1 · | 2
+5 | · 1 · · · · · | 1
+2 | · · · · · 3 · | ·
+3 | · · · · · · 2 | 2
+· | · · · · · · · | 3
+1 | · · · · 6 · · | 4
+2 | · · · · · · · | 2
+  +---------------+
+    2 1 4 3 3 3 3
+          S
+```
+
+### 03 · The switchyard
+
+Mark **27 distinct cells** including the start. Move one cell at a time, up, down, left or right. No revisits. Number rows and columns from the top left, starting at 1.
+
+* Start at row <code>1 + (A mod 7)</code>, column <code>1 + (B mod 7)</code>. Stop 27 has height <code>1 + (C mod 7)</code>.
+* Visits per row, top to bottom &nbsp; <code>2 3 4 6 6 3 3</code>
+* Visits per column, left to right &nbsp; <code>4 3 4 4 2 5 5</code>
+* Stop 9 has height **7**. Stop 19 has height **3**.
+* The train changes direction **15 times**. All 27 heights add up to **113**.
+
+### 04 · The night service
+
+Join the five-digit endings of the three CVE cards from left to right. Keep all 15 digits in a single line. Process each stop in order, **including the first**.
+
+1. Move the first H digits to the back, keeping their order. H is the tower height at this stop.
+2. If the move into this stop went north or west, reverse the entire line. Skip this step at the start.
+3. Swap the digit at the current column number from the **left** with the digit at the current row number from the **right**. Both counts start at 1.
+
+Your flag is <code>AJJU{TRAIN_SENSOR_15DIGITS}</code>. Replace the three fields with the uppercase train name, faulty sensor ID and final line of digits.
+
+</details>
 
 <p align="center">
-  <a href="https://www.buymeacoffee.com/cybertechajju"><img src="https://img.shields.io/badge/Buy_Me_A_Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" /></a>
-  <a href="https://ko-fi.com/cybertechajju"><img src="https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white" /></a>
+  <a href="https://cybertechajju.vercel.app/" title="Portfolio"><img width="60" src="./assets/portfolio.svg" alt="Portfolio"></a>&nbsp;
+  <a href="https://www.youtube.com/@cybertechajju" title="YouTube"><img width="60" src="./assets/youtube.svg" alt="YouTube"></a>&nbsp;
+  <a href="https://www.linkedin.com/in/ajay-meena-6b432128a/" title="LinkedIn"><img width="60" src="./assets/linkedin.svg" alt="LinkedIn"></a>&nbsp;
+  <a href="mailto:cybertech3856@gmail.com" title="Email"><img width="60" src="./assets/mail.svg" alt="Email"></a>
 </p>
 
----
-
-<!-- FOOTER -->
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=120&color=0:000000,100:00FF00&section=footer" width="100%"/>
-</div>
-
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=3000&pause=1000&color=00FF00&center=true&vCenter=true&width=700&lines=Keep+Learning+%2F%2F+Keep+Hacking+%F0%9F%A6%87;The+quieter+you+become%2C+the+more+you+hear;If+you+can't+beat+them%2C+join+them+%F0%9F%98%88;Hack+The+Planet!+%F0%9F%8C%8D" alt="Footer" />
-</p>
-
-<p align="center">
-  <b>Made with ❤️ by CyberTechAjju</b>
-</p>
+<p align="center"><sub>© 2026 Ajay Meena · @cybertechajju · Please ask before reusing the artwork or game.</sub></p>
