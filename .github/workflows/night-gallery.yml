@@ -1,0 +1,220 @@
+name: Night Gallery
+on:
+  schedule:
+    # GitHub checks these UTC slots. The first step chooses one for each IST date.
+    - cron: '37 3,7,11,15,19 * * *'
+    - cron: '11 5,9,13,17,21 * * *'
+    - cron: '49 5,9,13,17,21 * * *'
+    - cron: '54 6,10,14,18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: night-gallery
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: github.repository == 'cybertechajju/cybertechajju' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - name: Check today's random publication time
+        id: slot
+        shell: python
+        run: |
+          import os, random
+          from datetime import datetime, timezone, timedelta
+
+          def choose_slot(day):
+              # Minute of the hour for each scheduled IST hour, starting at 00.
+              minutes = (24, 7, 41, 19)
+              hours = [0, 1, 2, 3, *range(9, 24)]
+              hour = random.Random('night-gallery-time-v2/' + day).choice(hours)
+              return hour * 60 + minutes[hour % 4]
+
+          def eligible(minute, target):
+              # Allow one later check if the first trigger is delayed or lost.
+              return (minute < 240 or minute >= 540) and 0 <= minute - target < 120
+
+          if __name__ == '__main__':
+              now = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+              day = now.date().isoformat()
+              target = choose_slot(day)
+              manual = os.environ['GITHUB_EVENT_NAME'] == 'workflow_dispatch'
+              ready = manual or eligible(now.hour * 60 + now.minute, target)
+              print(f'{day} | planned {target // 60:02}:{target % 60:02} IST | eligible: {ready}')
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+                  print('ready=' + ('yes' if ready else 'no'), file=out)
+                  print('day=' + day, file=out)
+
+      - if: steps.slot.outputs.ready == 'yes'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Draw the daily edition and publish the gallery
+        if: steps.slot.outputs.ready == 'yes'
+        shell: python
+        env:
+          PLANNED_DAY: ${{ steps.slot.outputs.day }}
+          ALLOW_ZERO: 'true'  # Change to 'false' for at least one sprite on each successful day.
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          import os, random, subprocess
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          def git(*args):
+              subprocess.run(['git', *args], check=True)
+
+          def edition(day):
+              # One reproducible random draw for the whole Indian calendar day.
+              sizes = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+              weights = [5, 23, 20, 12, 8, 6, 3, 2, 2, 1, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3]
+              if os.environ.get('ALLOW_ZERO','true').lower() == 'false':
+                  weights[0] = 0
+              return random.Random('night-gallery-v1/' + day).choices(sizes, weights)[0]
+
+          def sprite(key):
+              r = random.Random('ajju/' + key)
+              sky, metal, trim, light = r.choice([
+                  ('291e61','9695ff','6052bf','97faff'),
+                  ('072e48','5beaff','2e89bf','fff3b2'),
+                  ('431f49','ff7da9','b53972','ffdc8a'),
+                  ('393059','ffb157','d45c5b','fff4ca'),
+                  ('103445','77efb3','179a92','d6ff90'),
+                  ('39285a','eaa2ff','9a51db','faff9a')])
+              black, ivory = '090d24', 'fff7df'
+              layers = {}
+              def box(x,y,w,h,c):
+                  layers.setdefault(c,[]).append(f'M{x} {y}h{w}v{h}h-{w}z')
+              # Build a pixel grid in painter order, then merge same-color runs.
+              pixels = [[sky]*40 for _ in range(40)]
+              def rect(x,y,w,h,c):
+                  for yy in range(y,y+h):
+                      for xx in range(x,x+w):
+                          pixels[yy][xx] = c
+              def both(x,y,w,h,c):
+                  rect(x,y,w,h,c)
+                  rect(40-x-w,y,w,h,c)
+              for y in range(0,40,2):
+                  rect(0,y,40,1,'10132e')
+              for _ in range(27):
+                  rect(r.randrange(40),r.randrange(39),1,1,r.choice([light,metal,trim]))
+              rect(8,35,24,2,black)
+              both(13,29,5,7,black)
+              both(14,30,3,4,trim)
+              both(12,34,5,1,metal)
+              rect(12,22,16,10,black)
+              rect(14,23,12,7,trim)
+              rect(15,25,10,4,metal)
+              rect(18,25,4,3,black)
+              rect(19,26,2,1,light)
+              arm = r.randint(6,9)
+              both(arm,24,13-arm,5,black)
+              both(arm+1,25,11-arm,2,metal)
+              both(arm,28,4,3,black)
+              both(arm+1,28,2,2,light)
+              # Antenna or cat ears
+              antenna = r.randrange(4)
+              if antenna == 0:
+                  for j in range(6):
+                      both(10,5+j,1+j,1,metal)
+              elif antenna == 1:
+                  both(13,5,1,6,metal)
+                  both(12,4,3,3,light)
+              elif antenna == 2:
+                  rect(19,5,2,6,trim)
+                  rect(18,3,4,3,light)
+              else:
+                  both(11,7,5,4,metal)
+                  both(11,6,3,2,light)
+              x = r.randrange(7,11)
+              w = 40 - 2*x
+              both(x-3,14,4,7,black)
+              both(x-2,15,2,4,trim)
+              rect(x,11,w,12,black)
+              rect(x+2,9,w-4,16,black)
+              rect(x+1,12,w-2,10,trim)
+              rect(x+2,10,w-4,13,metal)
+              rect(x+3,10,w-6,1,ivory)
+              rect(x+3,14,w-6,7,black)
+              rect(x+4,13,w-8,9,black)
+              u = r.randint(x+4,16)
+              eye = r.randrange(5)
+              if eye == 0:
+                  both(u,16,3,3,light)
+              elif eye == 1:
+                  both(u,16,3,1,light)
+                  both(u-1,17,1,1,light)
+                  both(u+3,17,1,1,light)
+              elif eye == 2:
+                  rect(x+4,16,w-8,2,trim)
+                  rect(r.randint(x+4,32-x),16,4,2,light)
+              elif eye == 3:
+                  both(u+1,15,1,5,light)
+                  both(u,17,3,1,light)
+              else:
+                  both(u,15,2,4,light)
+                  both(u,15,1,1,ivory)
+              if r.random()<.65:
+                  rect(19,20,2,1,metal)
+              both(x+3,22,2,1,ivory)
+              for y,row in enumerate(pixels):
+                  start = 0
+                  for end in range(1,41):
+                      if end==40 or row[end]!=row[start]:
+                          box(start,y,end-start,1,row[start])
+                          start = end
+              paths = ''.join('<path fill="#'+color+'" d="'+''.join(parts)+'"/>' for color,parts in layers.items())
+              return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="240" height="240" shape-rendering="crispEdges">'
+                      f'<title>Night Gallery / {key} / @cybertechajju</title>{paths}</svg>\n')
+
+          def publish(day):
+              root = Path('night-gallery')
+              folder = root / day[:4] / day[5:7] / day[8:]
+              size = edition(day)
+              print(f'{day} IST | {size} sprites scheduled')
+              if folder.exists() or size == 0:
+                  print('Already published or rest day. Nothing to push.')
+                  return
+              index = root / 'README.md'
+              marker = '<!-- generated by Night Gallery -->'
+              if index.exists() and not index.read_text(encoding='utf-8').startswith(marker):
+                  raise RuntimeError('Refusing to replace a manually written gallery index.')
+              folder.mkdir(parents=True)
+              # A single push publishes the complete edition. Keep the bot as committer.
+              git('config','--local','user.name','github-actions[bot]')
+              git('config','--local','user.email','41898282+github-actions[bot]@users.noreply.github.com')
+              author = 'cybertechajju <120666627+cybertechajju@users.noreply.github.com>'
+              for n in range(1,size+1):
+                  key = f'{day}-{n:02}'
+                  item = folder / f'{n:02}.svg'
+                  item.write_text(sprite(key),encoding='utf-8')
+                  paths = [str(item)]
+                  if n == size:
+                      recent = sorted(root.glob('????/??/??/??.svg'), reverse=True)[:30]
+                      cards = []
+                      for path in recent:
+                          rel = path.relative_to(root).as_posix()
+                          cards.append(f'<a href="./{rel}"><img src="./{rel}" width="18%" alt="Robot {rel[:-4]}"></a>')
+                      rows = [' '.join(cards[j:j+5]) for j in range(0,len(cards),5)]
+                      md = [marker,'# Night Gallery','',f'**{day}** · {size} new pixel robots · @cybertechajju','',
+                            'An automated generative art collection. Open a robot for the full SVG.','',
+                            '<p align="center">','<br>\n'.join(rows),'</p>','']
+                      index.write_text('\n'.join(md),encoding='utf-8')
+                      paths.append(str(index))
+                  git('add','--',*paths)
+                  git('commit','--quiet','--author',author,'-m',f'art(auto): render Night Gallery robot {key}','--',*paths)
+              git('push','origin','HEAD:refs/heads/'+os.environ['GITHUB_REF_NAME'])
+
+          if __name__ == '__main__':
+              now = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+              day = now.date().isoformat()
+              manual = os.environ['GITHUB_EVENT_NAME'] == 'workflow_dispatch'
+              if day == os.environ['PLANNED_DAY'] and (manual or now.hour < 4 or now.hour >= 9):
+                  publish(day)
+              else:
+                  print('The publication window closed during checkout. Skipping.')
